@@ -1,3 +1,9 @@
+
+
+
+// This is the Inventory service, written 26 Nov 2026
+
+
 package com.smartpos.inventory;
 
 import org.springframework.boot.SpringApplication;
