@@ -13,7 +13,7 @@ function App() {
   return (
     <>
       <h1> Welcome to SmartTillPOS</h1>
-      <p>This is test code</p>
+      <p>Your all in one bussiness management solution</p>
       <p>Date: 29th Nov 2026</p>
     </>
   );
