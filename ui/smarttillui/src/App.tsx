@@ -1,21 +1,24 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Home from "./Components/UI/Home/Home";
+import Dashboard from "./Components/UI/Dashboard/Dashboard";
+import Inventory from "./Components/UI/Inventory/Inventory";
+import Suppliers from "./Components/UI/Suppliers/Suppliers";
+import Reports from "./Components/UI/Reports/Reports";
+import POS from "./Components/UI/POS/POS";
+import Employees from "./Components/UI/Employees/Employees";
+import Settings from "./Components/UI/Settings/Settings";
 
-function App() {
 
-  //This is SmartTillPOS SErvice - TestCode
-  //Written by: Kamaa
-  //Date 29th nov 2026
-
+export default function App() {
   return (
-    <>
-      <h1> Welcome to SmartTillPOS</h1>
-      <p>Your all in one bussiness management solution</p>
-      <p>Date: 29th Nov 2026</p>
-    </>
+    <div>
+      <Home/>
+      <Dashboard/>
+      <Inventory/>
+      <Suppliers/>
+      <Reports/>
+      <POS/>
+      <Employees/>
+      <Settings/>
+    </div>
   );
 }
-export default App; 
