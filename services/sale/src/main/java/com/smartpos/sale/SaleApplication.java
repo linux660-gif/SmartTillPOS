@@ -1,4 +1,4 @@
-//sale service-written on 23 nov 2026
+
 package com.smartpos.sale;
 
 import org.springframework.boot.SpringApplication;
