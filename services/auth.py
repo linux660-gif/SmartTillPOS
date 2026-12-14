@@ -51,7 +51,7 @@ def generate_employee_password(role:str, full_name:str, employee_number:int) -> 
     prefixes = {
         "cashier":"Csr",
         "manager":"Mng",
-        "admin":"Adm",
+        "admin":'Adm',
     }
     prefix = prefixes.get(role.lower(), "Emp")
 
