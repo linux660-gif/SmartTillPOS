@@ -6,5 +6,6 @@ export default function Dashboard() {
     <p>Total Products:0</p>
     <p>Low Stock Items:0</p>
     </div>
+    );
 }
 

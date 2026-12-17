@@ -4,7 +4,7 @@ export default function Employees() {
     <h2>Employees</h2>
     <p>1. John - Cashier</p>
     <p>2. Mary - Store Manager</p>
-    //to add employee add button
+    //to add employee add button//
     </>
     );
 }
