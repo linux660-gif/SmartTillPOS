@@ -4,12 +4,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
-/** Settings bound from {@code payment.*} in application properties (env-driven in each profile). */
+
 @ConfigurationProperties(prefix = "payment")
 public class PaymentProperties {
 
     private String defaultCurrency = "KES";
-    /** A payment still PENDING after this long is cancelled and its captured splits are reversed. */
     private Duration pendingTimeout = Duration.ofMinutes(5);
     private final Expiry expiry = new Expiry();
     private final Outbox outbox = new Outbox();
@@ -94,7 +93,6 @@ public class PaymentProperties {
         private String shortcode = "174379";
         private String passkey = "";
         private String transactionType = "CustomerPayBillOnline";
-        /** Public URL Safaricom calls back. The callback token is appended as the last path segment. */
         private String callbackUrl = "";
         private String callbackToken = "";
 

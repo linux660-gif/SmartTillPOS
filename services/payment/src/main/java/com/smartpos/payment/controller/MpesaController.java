@@ -16,10 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Map;
 
-/**
- * Receives Safaricom's STK callback. Safaricom cannot send our JWT, so the callback URL carries a secret
- * token as its last path segment. The token is set in MPESA_CALLBACK_TOKEN and is only known to Daraja and us.
- */
+
 @RestController
 @RequestMapping("/payments/mpesa")
 @Hidden
@@ -42,11 +39,9 @@ public class MpesaController {
         }
         MpesaService.CallbackResult result = mpesa.parseCallback(body);
         payments.applyMpesaResult(result);
-        // Daraja expects this exact acknowledgement, otherwise it keeps retrying the callback.
         return Map.of("ResultCode", 0, "ResultDesc", "Accepted");
     }
 
-    /** Constant-time comparison. An empty configured token means callbacks are disabled. */
     private boolean tokenMatches(String token) {
         if (expectedToken == null || expectedToken.isBlank() || token == null) {
             return false;

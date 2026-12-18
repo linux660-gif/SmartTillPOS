@@ -32,7 +32,6 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        // Safaricom cannot send our JWT. The path token is checked in MpesaController.
                         .requestMatchers(HttpMethod.POST, "/payments/mpesa/callback/*").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(new GatewayHeaderAuthenticationFilter(), AnonymousAuthenticationFilter.class)

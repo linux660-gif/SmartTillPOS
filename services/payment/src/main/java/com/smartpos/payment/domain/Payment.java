@@ -17,10 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * One payment attempt for a sale or a supplier invoice, made of one or more splits.
- * Status changes go through the methods below so the rules stay in one place.
- */
+
 @Entity
 @Table(name = "payments")
 public class Payment {
@@ -70,7 +67,6 @@ public class Payment {
     @Column(name = "failure_reason", length = 500)
     private String failureReason;
 
-    /** Optimistic lock so two callbacks or a cancel and a callback cannot both settle the same payment. */
     @Version
     private Long version;
 
@@ -122,7 +118,7 @@ public class Payment {
         this.updatedAt = now;
     }
 
-    /** Ends a payment that did not complete: FAILED (a split was declined) or CANCELLED (stopped by a person or timeout). */
+
     public void markEnded(PaymentStatus endStatus, String reason, Instant now) {
         if (endStatus != PaymentStatus.FAILED && endStatus != PaymentStatus.CANCELLED) {
             throw new IllegalArgumentException("Not an ending status: " + endStatus);

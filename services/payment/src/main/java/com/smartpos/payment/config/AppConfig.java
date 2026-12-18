@@ -10,7 +10,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import java.time.Clock;
 import java.time.Duration;
 
-/** Shared infrastructure: injectable clock, scheduling for the expiry and outbox jobs, and provider HTTP timeouts. */
 @Configuration
 @EnableScheduling
 @EnableConfigurationProperties(PaymentProperties.class)
@@ -21,7 +20,6 @@ public class AppConfig {
         return Clock.systemUTC();
     }
 
-    /** README GW-6 / payment: a card or M-Pesa call that hangs must not hold a till forever. */
     @Bean
     public RestClientCustomizer providerTimeouts() {
         return builder -> {

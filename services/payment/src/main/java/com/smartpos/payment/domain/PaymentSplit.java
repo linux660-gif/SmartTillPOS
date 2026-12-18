@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** One tender line of a payment, e.g. "KES 500 cash" or "KES 1,000 M-Pesa". */
+
 @Entity
 @Table(name = "payment_splits")
 public class PaymentSplit {
