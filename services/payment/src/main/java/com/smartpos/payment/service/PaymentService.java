@@ -37,12 +37,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Payment lifecycle. A payment is CAPTURED only when every split is captured and they add up to the total.
- * If any split fails, the payment ends FAILED and the splits already captured are reversed, so a payment is
- * all-or-nothing. Splits are processed synchronous-first, so a card decline stops before an M-Pesa prompt is sent.
- * At most one split per payment can wait on the customer (M-Pesa or PayPal), which keeps the reversal rules simple.
- */
+
 @Service
 public class PaymentService {
 
@@ -72,7 +67,7 @@ public class PaymentService {
         }
     }
 
-    /** Result of a create call. {@code replayed} is true when an earlier request with the same Idempotency-Key answered. */
+  
     public record CreateResult(PaymentResponse payment, PaymentStatus status, String failureReason, boolean replayed) {
     }
 
@@ -149,7 +144,7 @@ public class PaymentService {
                 .toList();
     }
 
-    /** Cashier stops a payment that is still waiting (for example the customer walked away from the M-Pesa prompt). */
+   
     @Transactional
     public PaymentResponse cancel(UUID id, Actor actor) {
         Payment payment = findForUpdate(id);
@@ -161,7 +156,7 @@ public class PaymentService {
         return PaymentResponse.from(payment);
     }
 
-    /** Called after the buyer approves a PayPal order. Captures the order and settles the split. */
+    
     @Transactional
     public PaymentResponse capturePayPal(String orderId) {
         PaymentSplit split = splits.findByProviderReference(orderId)
@@ -184,10 +179,7 @@ public class PaymentService {
         return PaymentResponse.from(payment);
     }
 
-    /**
-     * Applies a Daraja STK callback. Safaricom can retry, so a split that has already settled is ignored.
-     * A success that arrives after the payment ended is kept as NEEDS_REVIEW, not dropped, because the money moved.
-     */
+    
     @Transactional
     public void applyMpesaResult(MpesaService.CallbackResult callback) {
         Optional<PaymentSplit> found = splits.findByProviderReference(callback.checkoutRequestId());
@@ -235,7 +227,7 @@ public class PaymentService {
         }
     }
 
-    /** Cancels pending payments older than the timeout. Called by PaymentExpiryJob. */
+    
     @Transactional
     public int expireStalePayments() {
         Instant cutoff = clock.instant().minus(properties.getPendingTimeout());
@@ -276,14 +268,14 @@ public class PaymentService {
         }
     }
 
-    /** Ends a payment: cancels splits that never settled and reverses the ones that did. */
+    
     private void endPayment(Payment payment, PaymentStatus endStatus, String reason, Instant now) {
         for (PaymentSplit split : payment.getSplits()) {
             switch (split.getStatus()) {
                 case PENDING -> split.markCancelled("Payment ended: " + reason, now);
                 case CAPTURED -> reverse(split, now);
                 default -> {
-                    // FAILED, CANCELLED, REVERSED and NEEDS_REVIEW splits are already final
+                    
                 }
             }
         }

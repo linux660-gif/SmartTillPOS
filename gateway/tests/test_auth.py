@@ -88,7 +88,6 @@ def test_jwks_keys_are_fetched_once_and_refreshed_after_the_cache_expires(build_
         assert client.get(PROTECTED, headers=headers).status_code == 200
         assert len(jwks_fetches) == 1
 
-        # A token with an unknown key id cannot trigger a fetch inside the refresh window.
         unknown_kid = auth(kid="rotated-away")
         assert client.get(PROTECTED, headers=unknown_kid).status_code == 401
         assert client.get(PROTECTED, headers=unknown_kid).status_code == 401

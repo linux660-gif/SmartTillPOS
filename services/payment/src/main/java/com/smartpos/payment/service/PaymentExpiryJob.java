@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/** Cancels payments that have waited on a customer (M-Pesa PIN, PayPal approval) for longer than the timeout. */
+
 @Component
 public class PaymentExpiryJob {
 

@@ -3,7 +3,7 @@ package com.smartpos.payment.exception;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 
-/** A business-rule failure that maps to an HTTP status and an error code. */
+
 public class ApiException extends RuntimeException {
 
     private final HttpStatusCode status;
@@ -21,7 +21,6 @@ public class ApiException extends RuntimeException {
         return new ApiException(HttpStatus.BAD_REQUEST, code, message, null);
     }
 
-    /** 422: the request is well formed but breaks a payment rule (for example splits that do not add up). */
     public static ApiException unprocessable(String code, String message) {
         return new ApiException(HttpStatusCode.valueOf(422), code, message, null);
     }

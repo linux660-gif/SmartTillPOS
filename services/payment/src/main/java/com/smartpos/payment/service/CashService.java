@@ -11,10 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
-/**
- * Cash is settled locally, so a cash split is captured as soon as the till accepts it.
- * Change is worked out here; the cashier hands it over at the till.
- */
 @Service
 public class CashService implements PaymentProcessor {
 
@@ -49,8 +45,7 @@ public class CashService implements PaymentProcessor {
         return ProcessingResult.captured(null, null);
     }
 
-    /** Cash goes back by hand; the till records it as refunded so the drawer count reconciles. */
-    @Override
+   
     public RefundOutcome refund(PaymentSplit split, BigDecimal amount) {
         return new RefundOutcome(RefundStatus.COMPLETED, null);
     }

@@ -2,7 +2,7 @@ package com.smartpos.payment.service;
 
 import com.smartpos.payment.domain.SplitStatus;
 
-/** What a processor reports after starting a split: captured now, waiting for the customer, or declined. */
+
 public record ProcessingResult(
         SplitStatus status,
         String providerReference,

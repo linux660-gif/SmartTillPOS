@@ -24,8 +24,8 @@ def test_breaker_opens_at_the_threshold_and_allows_one_probe_after_reset():
     assert not breaker.allow()
     clock.advance(1)
 
-    assert breaker.allow()  # the probe
-    assert not breaker.allow()  # no second probe while the first is in flight
+    assert breaker.allow()  
+    assert not breaker.allow()  
     breaker.record_success()
     assert breaker.state == "closed"
     assert breaker.allow()
@@ -81,4 +81,4 @@ def test_rate_limiter_allows_a_burst_then_refills_per_key():
 
     clock.advance(30)
     assert limiter.check("ip:1", per_minute=2).allowed
-    assert limiter.check("ip:2", per_minute=2).allowed  # another key has its own bucket
+    assert limiter.check("ip:2", per_minute=2).allowed 

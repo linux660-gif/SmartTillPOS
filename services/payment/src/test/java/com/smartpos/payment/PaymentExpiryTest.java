@@ -26,7 +26,7 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
-/** Own context and database: the timeout is 1 ms here, so pending payments expire straight away. */
+
 @SpringBootTest(properties = {
         "payment.pending-timeout=1ms",
         "spring.datasource.url=jdbc:h2:mem:expiry-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1"

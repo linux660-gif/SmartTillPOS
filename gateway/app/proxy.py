@@ -17,8 +17,7 @@ from .settings import Settings
 
 logger = logging.getLogger("gateway.proxy")
 
-# Only these client headers reach a service. Everything else is dropped, so a client cannot send X-User-*,
-# X-Till-Id or Authorization. The gateway sets its own X-Request-Id on every call.
+
 FORWARDED_REQUEST_HEADERS = frozenset(
     {"accept", "accept-language", "content-type", "idempotency-key", "if-none-match", "if-modified-since"}
 )
@@ -69,7 +68,6 @@ class UpstreamProxy:
         url = f"{upstream.url}{path}" + (f"?{query}" if query else "")
         outbound = self._outbound_headers(headers, request_id, principal)
         timeout = self._timeout(upstream, route)
-        # Only GET is retried. A retried POST could create a second sale or payment.
         attempts = 1 + (self._settings.max_get_retries if method == "GET" else 0)
 
         result: httpx.Response | GatewayError | None = None
@@ -88,7 +86,7 @@ class UpstreamProxy:
             if not retryable:
                 break
 
-        if result is None:  # attempts is at least 1, so this cannot happen; keep the type checker honest
+        if result is None: 
             raise GatewayError(503, "UPSTREAM_UNAVAILABLE", f"{upstream.name} is unavailable")
         if isinstance(result, GatewayError):
             raise result

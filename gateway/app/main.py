@@ -133,7 +133,7 @@ def _add_middleware(app: FastAPI, settings: Settings) -> None:
         if settings.environment == "prod":
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 
-        # The route template is logged, never the raw path: the M-Pesa callback token is part of that path.
+        
         route = request.state.route
         state: GatewayState = app.state.gw
         state.metrics.requests.labels(route, request.method, str(response.status_code)).inc()
@@ -153,7 +153,7 @@ def _add_middleware(app: FastAPI, settings: Settings) -> None:
         )
         return response
 
-    # Added last, so it is the outermost layer and answers CORS preflight requests before routing.
+    
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -185,7 +185,6 @@ def _add_error_handlers(app: FastAPI) -> None:
 
 
 def _add_routes(app: FastAPI) -> None:
-    # The gateway's own endpoints are registered before the catch-all proxy route, so they win.
 
     @app.get("/health", tags=["gateway"])
     async def health() -> dict[str, str]:

@@ -35,7 +35,7 @@ def test_read_timeout_is_504_after_the_get_retries(client, auth, services):
 
     assert response.status_code == 504
     assert response.json()["error"]["code"] == "UPSTREAM_TIMEOUT"
-    assert len(services.to("sale")) == 3  # first try plus two retries
+    assert len(services.to("sale")) == 3 
 
 
 def test_unreachable_service_is_503_and_a_post_is_sent_once(client, auth, services):
@@ -59,7 +59,7 @@ def test_open_breaker_fails_fast_then_probes_after_the_reset(build_client, servi
     headers = auth()
 
     with build_client(breaker_failure_threshold=3, breaker_reset_seconds=30) as client:
-        # The first request makes three attempts, and the third failure opens the breaker.
+        
         first = client.get("/api/v1/inventory/products/1", headers=headers)
         assert first.status_code == 503
         assert len(services.to("inventory")) == 3
@@ -67,8 +67,7 @@ def test_open_breaker_fails_fast_then_probes_after_the_reset(build_client, servi
         second = client.get("/api/v1/inventory/products/1", headers=headers)
         assert second.status_code == 503
         assert second.json()["error"]["code"] == "UPSTREAM_UNAVAILABLE"
-        assert len(services.to("inventory")) == 3  # fast fail: nothing was sent
-
+        assert len(services.to("inventory")) == 3  
         clock.advance(30)
         services.handlers["inventory"] = lambda request: httpx.Response(200, json={"ok": True})
         assert client.get("/api/v1/inventory/products/1", headers=headers).status_code == 200

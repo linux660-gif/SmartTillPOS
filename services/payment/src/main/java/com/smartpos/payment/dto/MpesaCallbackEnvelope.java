@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-/** Body that Safaricom posts to our callback URL after an STK push (Daraja "stkCallback" format). */
 public record MpesaCallbackEnvelope(@JsonProperty("Body") Body body) {
 
     public record Body(@JsonProperty("stkCallback") StkCallback stkCallback) {

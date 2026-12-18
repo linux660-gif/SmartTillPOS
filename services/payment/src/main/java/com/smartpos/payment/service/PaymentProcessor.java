@@ -8,10 +8,7 @@ import com.smartpos.payment.dto.SplitRequest;
 
 import java.math.BigDecimal;
 
-/**
- * One implementation per {@link PaymentMethod}. Each one owns the rules and provider calls for its method,
- * so {@link PaymentService} never branches on provider.
- */
+
 public interface PaymentProcessor {
 
     PaymentMethod method();

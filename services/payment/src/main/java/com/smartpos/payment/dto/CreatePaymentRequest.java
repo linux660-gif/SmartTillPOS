@@ -14,10 +14,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Creates a payment for a sale (IN) or a supplier invoice (OUT).
- * Splits must add up to {@code totalAmount} exactly.
- */
+
 public record CreatePaymentRequest(
         PaymentDirection direction,
         @NotNull ReferenceType referenceType,

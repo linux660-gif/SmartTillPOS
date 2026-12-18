@@ -35,7 +35,6 @@ def configure_logging(level: str) -> None:
         handler._gateway_json = True  # type: ignore[attr-defined]
         root.addHandler(handler)
     root.setLevel(level.upper())
-    # httpx logs every outbound URL at INFO. The M-Pesa callback token is part of that URL, so keep these quiet.
     for name in ("httpx", "httpcore"):
         logging.getLogger(name).setLevel(logging.WARNING)
 

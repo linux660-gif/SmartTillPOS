@@ -24,10 +24,6 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 
-/**
- * PayPal Orders v2. The till creates an order and shows the buyer the approval link; after the buyer approves,
- * the UI calls the capture endpoint, which captures the order and stores the capture id for later refunds.
- */
 @Service
 public class PayPalService implements PaymentProcessor {
 
@@ -94,7 +90,7 @@ public class PayPalService implements PaymentProcessor {
         }
     }
 
-    /** Captures an order the buyer has approved. Returns CAPTURED with the capture id, or FAILED. */
+
     public ProcessingResult capture(String orderId) {
         try {
             JsonNode capture = rest.post()

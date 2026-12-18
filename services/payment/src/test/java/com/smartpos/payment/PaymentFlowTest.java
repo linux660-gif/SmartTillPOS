@@ -44,10 +44,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * End-to-end over HTTP with H2 and mocked provider endpoints (M-Pesa, Stripe, PayPal).
- * Covers cash, split tender, declines, the M-Pesa callback, PayPal capture, refunds, payouts and reconciliation.
- */
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

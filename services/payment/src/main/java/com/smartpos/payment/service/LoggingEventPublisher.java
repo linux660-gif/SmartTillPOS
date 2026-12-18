@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
-/** Default publisher until RabbitMQ is wired in: events are written to the log and marked published. */
+
 @Component
 public class LoggingEventPublisher implements EventPublisher {
 

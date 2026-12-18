@@ -121,7 +121,7 @@ class JwtVerifier:
     async def _refresh(self) -> None:
         async with self._lock:
             now = self._clock()
-            # Throttle refreshes, so a flood of unknown key ids cannot hammer Employees.
+            
             if self._attempted_at is not None and now - self._attempted_at < self._settings.jwks_min_refresh_seconds:
                 return
             self._attempted_at = now

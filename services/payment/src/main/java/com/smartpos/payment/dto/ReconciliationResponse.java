@@ -7,10 +7,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Captured money and refunds for a period, grouped by method, for till close-out and supplier payment checks.
- * {@code netIn} is captured IN minus refunds; {@code netOut} is captured OUT.
- */
+
 public record ReconciliationResponse(
         Instant from,
         Instant to,

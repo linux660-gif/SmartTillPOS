@@ -26,10 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Refunds a captured split of a customer payment. The refund is tied to one split, so card money goes back
- * through the card and cash is handed back by hand. Manager or admin only (enforced in the controller).
- */
+
 @Service
 public class RefundService {
 
@@ -105,7 +102,7 @@ public class RefundService {
                 .toList();
     }
 
-    /** Without an explicit splitId the payment must have exactly one captured split with money left to refund. */
+   
     private static PaymentSplit resolveSplit(Payment payment, UUID splitId) {
         List<PaymentSplit> captured = payment.getSplits().stream().filter(PaymentSplit::isCaptured).toList();
         if (splitId != null) {

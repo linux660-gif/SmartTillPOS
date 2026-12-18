@@ -13,11 +13,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Trusts {@code X-User-Id} / {@code X-User-Role} / {@code X-Till-Id}. The gateway strips any copies sent by
- * clients and sets these itself, and this service is only reachable on the internal network (README, API Gateway).
- * Do not expose this service's port publicly.
- */
+
 public class GatewayHeaderAuthenticationFilter extends OncePerRequestFilter {
 
     @Override

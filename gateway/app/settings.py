@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     routes_file: Path = GATEWAY_ROOT / "config" / "routes.yaml"
 
-    # JWT (GW-2). Keys come from the Employees JWKS; the PEM is a static fallback for local development.
+
     jwks_url: str | None = None
     jwt_public_key_pem: str | None = None
     jwt_issuer: str = "smarttillpos-employees"
@@ -28,27 +28,26 @@ class Settings(BaseSettings):
     jwks_min_refresh_seconds: float = 30.0
     jwks_timeout_seconds: float = 3.0
 
-    # Timeouts and retries (GW-6). Per-rule and per-service overrides live in routes.yaml.
     default_timeout_seconds: float = 5.0
     connect_timeout_seconds: float = 2.0
     max_get_retries: int = 2
     retry_backoff_seconds: float = 0.1
 
-    # One circuit breaker per upstream (GW-6)
+  
     breaker_failure_threshold: int = 5
     breaker_reset_seconds: float = 30.0
 
-    # Rate limits in requests per minute; 0 disables a limit (GW-5)
+
     rate_limit_per_user: int = 300
     rate_limit_per_ip: int = 600
     rate_limit_login_per_ip: int = 10
-    trust_forwarded_for: bool = False  # enable only behind a proxy that sets X-Forwarded-For
+    trust_forwarded_for: bool = False 
 
-    # Request size and CORS (GW-9)
+
     max_body_bytes: int = 1_048_576
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
-    # Health, aggregation and OpenAPI (GW-7, GW-8, GW-10)
+
     health_timeout_seconds: float = 2.0
     openapi_cache_seconds: float = 300.0
     openapi_fetch_timeout_seconds: float = 3.0
@@ -56,7 +55,7 @@ class Settings(BaseSettings):
     @field_validator("jwt_public_key_pem", mode="before")
     @classmethod
     def _unescape_pem(cls, value: object) -> object:
-        # Env files cannot hold real newlines on one line, so the two characters \n are accepted too.
+       
         return value.replace("\\n", "\n") if isinstance(value, str) else value
 
     @model_validator(mode="after")

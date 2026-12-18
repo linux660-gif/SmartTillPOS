@@ -23,10 +23,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Locale;
 
-/**
- * Card payments through Stripe. The till collects the card with Stripe's terminal or Elements SDK and sends
- * only the PaymentMethod id ({@code pm_...}); raw card numbers never reach this service.
- */
+
 @Service
 public class StripeService implements PaymentProcessor {
 
@@ -63,10 +60,6 @@ public class StripeService implements PaymentProcessor {
         }
     }
 
-    /**
-     * Creates and confirms a PaymentIntent in one call. The Idempotency-Key is the split id,
-     * so a retried request cannot charge the card twice.
-     */
     @Override
     public ProcessingResult initiate(PaymentSplit split, Payment payment, String paymentToken) {
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
@@ -90,7 +83,7 @@ public class StripeService implements PaymentProcessor {
             if ("succeeded".equals(status) && !intentId.isBlank()) {
                 return ProcessingResult.captured(intentId, null);
             }
-            // requires_action (3-D Secure) cannot be completed at a till without a redirect, so it is declined.
+          
             return ProcessingResult.failed("Card payment not completed (status " + status + ")");
         } catch (RestClientResponseException ex) {
             String prefix = ex.getStatusCode().value() == 402 ? "Card declined" : "Stripe error";
@@ -129,7 +122,6 @@ public class StripeService implements PaymentProcessor {
         }
     }
 
-    /** Stripe takes amounts in the smallest currency unit (cents for KES and USD). */
     static String toMinorUnits(BigDecimal amount) {
         return amount.movePointRight(2).setScale(0, RoundingMode.HALF_UP).toPlainString();
     }

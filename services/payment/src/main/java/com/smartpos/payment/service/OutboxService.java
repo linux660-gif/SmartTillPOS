@@ -13,10 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Writes domain events (README: payment.captured, payment.refunded) into the outbox.
- * Called inside the same transaction as the payment change, so the event exists if and only if the change does.
- */
+
 @Service
 public class OutboxService {
 

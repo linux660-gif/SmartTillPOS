@@ -8,12 +8,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-/**
- * One tender line. Fields are method-specific:
- * CASH needs {@code tenderedAmount} (IN only), MPESA needs {@code customerPhone} (254XXXXXXXXX),
- * CARD needs {@code paymentToken} (a Stripe PaymentMethod id from the UI; card numbers never reach this service),
- * PAYPAL needs nothing extra.
- */
+
 public record SplitRequest(
         @NotNull PaymentMethod method,
         @NotNull @DecimalMin(value = "0.01") @Digits(integer = 17, fraction = 2) BigDecimal amount,

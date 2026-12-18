@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Customer phone numbers and payment tokens are deliberately not returned. */
+
 public record SplitResponse(
         UUID id,
         int sequenceNo,

@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 
-/** Publishes unpublished outbox rows in the order they were written. Stops at the first failure to keep ordering. */
+
 @Component
 @ConditionalOnProperty(prefix = "payment.outbox", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class OutboxPublisher {

@@ -18,7 +18,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
-/** Captured money and refunds per method for a period (till close-out and supplier payment checks). */
+
 @Service
 public class ReconciliationService {
 

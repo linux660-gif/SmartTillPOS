@@ -64,7 +64,6 @@ async def _fetch(
     try:
         target = _fill(source.path, principal)
     except KeyError:
-        # The caller has no till (or user) to fill in, so this section does not apply.
         return _Section()
     path, _, query = target.partition("?")
     try:
@@ -111,7 +110,6 @@ def _pick(payload: Any, keys: tuple[str, ...]) -> Any:
     if not keys:
         return payload
     if isinstance(payload, list):
-        # Accept [{"key": ..., "value": ...}] as well as a plain object.
         payload = {item["key"]: item.get("value") for item in payload if isinstance(item, dict) and "key" in item}
     if isinstance(payload, dict):
         return {key: payload[key] for key in keys if key in payload}

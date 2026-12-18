@@ -30,17 +30,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Safaricom Daraja: OAuth token, STK push (Lipa na M-Pesa Online) and the STK callback.
- * The customer confirms on their phone, so the split stays PENDING until the callback arrives.
- */
+
 @Service
 public class MpesaService implements PaymentProcessor {
 
     private static final Logger log = LoggerFactory.getLogger(MpesaService.class);
     private static final ZoneId NAIROBI = ZoneId.of("Africa/Nairobi");
     private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-    /** Kenyan mobile numbers in international format: 2547XXXXXXXX or 2541XXXXXXXX. */
+   
     private static final Pattern MSISDN = Pattern.compile("^254[17]\\d{8}$");
     private static final String CURRENCY = "KES";
 
@@ -123,17 +120,14 @@ public class MpesaService implements PaymentProcessor {
         }
     }
 
-    /** M-Pesa reversals need a Daraja security credential that this service does not hold, so a person does them. */
+   
     @Override
     public RefundOutcome refund(PaymentSplit split, BigDecimal amount) {
         log.warn("M-Pesa refund of {} on split {} must be reversed manually on the Daraja portal", amount, split.getId());
         return new RefundOutcome(RefundStatus.MANUAL_REQUIRED, null);
     }
 
-    /**
-     * Turns a Daraja callback into a settlement. The token check happens in MpesaController.
-     * A missing ResultCode or CheckoutRequestID means the body is not a callback we can use.
-     */
+   
     public CallbackResult parseCallback(MpesaCallbackEnvelope envelope) {
         if (envelope == null || envelope.body() == null || envelope.body().stkCallback() == null) {
             throw ApiException.badRequest("MALFORMED_CALLBACK", "Missing Body.stkCallback");
@@ -161,7 +155,6 @@ public class MpesaService implements PaymentProcessor {
         return new CallbackResult(cb.checkoutRequestId(), cb.resultCode() == 0, cb.resultCode(), cb.resultDesc(), receipt, amount);
     }
 
-    /** What a callback means for one split. Success is ResultCode 0; anything else is a decline or cancel. */
     public record CallbackResult(String checkoutRequestId, boolean success, int resultCode,
                                  String resultDesc, String receipt, BigDecimal amount) {
     }

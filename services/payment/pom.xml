@@ -30,7 +30,7 @@
 		<springdoc.version>3.0.3</springdoc.version>
 	</properties>
 	<dependencies>
-		<!-- Presentation -->
+		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
@@ -53,13 +53,11 @@
 			<version>${springdoc.version}</version>
 		</dependency>
 
-		<!-- Outbound HTTP to M-Pesa, Stripe and PayPal -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-restclient</artifactId>
 		</dependency>
 
-		<!-- Data layer: JPA + Flyway migrations -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -73,7 +71,7 @@
 			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
 
-		<!-- Databases: PostgreSQL in production, H2 for local development and tests -->
+
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
@@ -85,7 +83,6 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- Tests -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
