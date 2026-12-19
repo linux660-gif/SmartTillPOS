@@ -1,0 +1,127 @@
+# Static route table for the API gateway (README "API Gateway"; LLD GW-1 to GW-3).
+#
+# Clients call /api/v1/{service}/<path>. The gateway strips the prefix and forwards <path> to that service.
+#
+# Matching:
+#   - Rules are checked in order; the first rule whose path and method match wins.
+#   - A path matched by a rule with internal: true answers 404, wherever that rule sits in the file.
+#   - A path that matches no rule answers 404 ROUTE_NOT_FOUND; a path that matches only other methods answers 405.
+#   So an endpoint is reachable only once it has a row here (deny by default).
+#
+# Each rule sets exactly one of:
+#   public: true          no JWT needed (login, refresh, provider callbacks)
+#   authenticated: true   any valid JWT, no permission code
+#   permission: CODE      the JWT "permissions" claim must contain CODE, otherwise 403
+#   internal: true        service-to-service only, never reachable through the gateway
+#
+# Optional keys:
+#   method               GET, POST, PUT, PATCH, DELETE or * (any)
+#   path                 literal segments; {name} matches one segment; a trailing /** matches the rest
+#   rate_limit: login    uses the stricter per-IP login bucket
+#   timeout_seconds      overrides the service timeout for this rule (default 5 s; payment 30 s)
+#
+# Permission codes are seeded by Employees. Services still apply their own fine-grained rules (GW-3).
+# Upstream URLs can be overridden per environment, for example GATEWAY_SERVICE_PAYMENT_URL=http://payment:8105
+
+services:
+  employees:
+    url: http://localhost:8101
+    openapi_path: /openapi.json
+    health_path: /health
+  sale:
+    url: http://localhost:8102
+    openapi_path: /v3/api-docs
+    health_path: /actuator/health
+  inventory:
+    url: http://localhost:8103
+    openapi_path: /v3/api-docs
+    health_path: /actuator/health
+  suppliers:
+    url: http://localhost:8104
+    openapi_path: /openapi.json
+    health_path: /health
+  payment:
+    url: http://localhost:8105
+    timeout_seconds: 30
+    openapi_path: /v3/api-docs
+    health_path: /actuator/health
+  reports:
+    url: http://localhost:8106
+    openapi_path: /openapi.json
+    health_path: /health
+  receipt:
+    url: http://localhost:8107
+    health_path: /health
+
+routes:
+  # Employees: login and refresh are the only endpoints without a token
+  - { service: employees, method: POST, path: /auth/login, public: true, rate_limit: login }
+  - { service: employees, method: POST, path: /auth/refresh, public: true }
+  - { service: employees, method: GET, path: /auth/me, authenticated: true }
+  - { service: employees, method: GET, path: /settings, authenticated: true }
+  - { service: employees, method: PUT, path: "/settings/{key}", permission: settings.write }
+  - { service: employees, method: GET, path: /shifts/current, authenticated: true }
+  - { service: employees, method: GET, path: /shifts/**, permission: report.view }
+  - { service: employees, method: "*", path: /employees/**, permission: employee.manage }
+  - { service: employees, method: "*", path: /roles/**, permission: employee.manage }
+
+  # Sale: cashiers ring up, hold and check out; refunds are manager or admin
+  - { service: sale, method: "*", path: /customers/**, permission: sale.create }
+  - { service: sale, method: GET, path: /sales/**, permission: sale.create }
+  - { service: sale, method: POST, path: /sales, permission: sale.create }
+  - { service: sale, method: POST, path: "/sales/{id}/checkout", permission: sale.create, timeout_seconds: 30 }
+  - { service: sale, method: POST, path: "/sales/{id}/hold", permission: sale.create }
+  - { service: sale, method: POST, path: "/sales/{id}/resume", permission: sale.create }
+  - { service: sale, method: POST, path: "/sales/{id}/cancel", permission: sale.create }
+  - { service: sale, method: POST, path: "/sales/{id}/refunds", permission: refund.create }
+
+  # Inventory: reads need inventory.read; stock movements need their own codes
+  - { service: inventory, method: "*", path: /stock/reservations/**, internal: true }
+  - { service: inventory, method: GET, path: /products/**, permission: inventory.read }
+  - { service: inventory, method: "*", path: /products/**, permission: product.manage }
+  - { service: inventory, method: GET, path: /stock/**, permission: inventory.read }
+  - { service: inventory, method: GET, path: /alerts, permission: inventory.read }
+  - { service: inventory, method: POST, path: /stock/receive, permission: inventory.receive }
+  - { service: inventory, method: POST, path: /stock/adjust, permission: inventory.adjust }
+  - { service: inventory, method: "*", path: /transfers/**, permission: inventory.transfer }
+
+  # Suppliers: managers approve and pay; stock clerks record goods receipts
+  - { service: suppliers, method: GET, path: /suppliers/**, permission: supplier.read }
+  - { service: suppliers, method: "*", path: /suppliers/**, permission: supplier.write }
+  - { service: suppliers, method: GET, path: /purchase-orders/**, permission: supplier.read }
+  - { service: suppliers, method: POST, path: /purchase-orders, permission: po.create }
+  - { service: suppliers, method: POST, path: "/purchase-orders/{id}/submit", permission: po.create }
+  - { service: suppliers, method: POST, path: "/purchase-orders/{id}/approve", permission: po.approve }
+  - { service: suppliers, method: POST, path: "/purchase-orders/{id}/receipts", permission: po.receive }
+  - { service: suppliers, method: GET, path: /invoices/**, permission: supplier.read }
+  - { service: suppliers, method: POST, path: "/invoices/{id}/pay", permission: supplier.pay }
+
+  # Payment: Safaricom calls the M-Pesa callback, so it is public; the service checks the token in its path.
+  # Refund and reconciliation access is manager or admin.
+  - { service: payment, method: POST, path: "/payments/mpesa/callback/{token}", public: true }
+  - { service: payment, method: GET, path: /payments/reconciliation, permission: report.view }
+  - { service: payment, method: POST, path: /payments, permission: payment.capture }
+  - { service: payment, method: GET, path: /payments/**, permission: payment.capture }
+  - { service: payment, method: POST, path: "/payments/{id}/cancel", permission: payment.capture }
+  - { service: payment, method: POST, path: "/payments/paypal/orders/{orderId}/capture", permission: payment.capture }
+  - { service: payment, method: POST, path: "/payments/{id}/refunds", permission: refund.create }
+
+  # Reports: every endpoint is manager or admin
+  - { service: reports, method: "*", path: /reports/**, permission: report.view }
+  - { service: reports, method: "*", path: /exports/**, permission: report.view }
+
+# GET /api/v1/pos/bootstrap: authenticated only. Sections that fail are null and listed in "unavailable".
+# A source with required: true fails the whole call with 503. {till_id} and {user_id} come from the token.
+bootstrap:
+  sources:
+    - { name: store_settings, service: employees, path: /settings, required: true, pick: [store_name, tax_rates, currency, theme] }
+    - { name: current_shift, service: employees, path: /shifts/current }
+    - { name: till, service: employees, path: "/tills/{till_id}" }
+
+# GET /api/v1/dashboard: needs report.view. Sources are fetched in parallel; one failing source does not fail the page.
+dashboard:
+  permission: report.view
+  sources:
+    - { name: sales_today, service: reports, path: "/reports/sales/summary?period=today" }
+    - { name: stock_valuation, service: inventory, path: /reports/stock-valuation }
+    - { name: open_alerts, service: inventory, path: "/alerts?status=OPEN" }
