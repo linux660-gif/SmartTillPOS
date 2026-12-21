@@ -16,9 +16,13 @@ public class Sale {
     private BigDecimal totalAmount;
     private String paymentMethod;
     private LocalDateTime saleDate;
+    private BigDecimal amountPaid; 
+    private BigDecimal changeAmount;
+    private BigDecimal discountPercent=BigDecimal.ZERO;
+    private BigDecimal discountAmount=BigDecimal.ZERO;
     
     
-    @OneToMany(cascade=CascadeType.ALL)
+    @OneToMany(mappedBy="sale",cascade=CascadeType.ALL,orphanRemoval=true)
     private List<SaleItem>items;
     
     public Sale(){
@@ -70,5 +74,29 @@ public class Sale {
     }
     public void setItems(List<SaleItem>items){
         this.items=items;
+    }
+    public BigDecimal getAmountPaid(){
+        return amountPaid;
+    }
+    public void setAmountPaid(BigDecimal amountPaid){
+        this.amountPaid=amountPaid;
+    }
+    public BigDecimal getChangeAmount(){
+        return changeAmount;
+    }
+    public void setChangeAmount(BigDecimal changeAmount){
+        this.changeAmount=changeAmount;
+    }
+    public BigDecimal getDiscountPercent(){
+        return discountPercent;
+    }
+    public void setDiscountPercent(BigDecimal discountPercent){
+        this.discountPercent=discountPercent;
+    }
+    public BigDecimal getDiscountAmount(){
+        return discountAmount;
+    }
+    public void setDiscountAmount(BigDecimal discountAmount){
+        this.discountAmount=discountAmount;
     }
 }

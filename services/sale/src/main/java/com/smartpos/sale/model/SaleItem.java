@@ -13,7 +13,11 @@ public class SaleItem {
     private String productName;
     private int quantity;
     private BigDecimal price;
-    private BigDecimal subTotal;
+    
+    @ManyToOne
+    @JoinColumn(name="sale_id")
+    private Sale sale;
+   
     
     public SaleItem(){
         
@@ -23,7 +27,6 @@ public class SaleItem {
         this.productId=productId;
         this.productName=productName;
         this.quantity=quantity;
-        this.subTotal=subtotal;
         this.price=price;
     }
     public Long getId(){
@@ -56,10 +59,12 @@ public class SaleItem {
    public void setPrice(BigDecimal price){
        this.price=price;
    }
-   public BigDecimal getSubTotal(){
-       return subTotal;
+   public Sale getSale(){
+   return sale;    
    }
-   public void setSubTotal(BigDecimal subtotal){
-       this.subTotal=subtotal;
+   public void setSale(Sale sale){
+       this.sale=sale;
    }
-}
+ 
+   }
+  
