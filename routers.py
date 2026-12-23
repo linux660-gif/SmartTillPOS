@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from typing import List, Optional
 from datetime import datetime
 
-# --- Product ---
+# #--- Product ---
 class ProductCreate(BaseModel):
     name: str
     barcode: Optional[str] = None
