@@ -1,0 +1,2 @@
+Supplier database migrations are managed by Alembic. From services/suppliers,
+run python -m alembic upgrade head using the same SUPPLIERS_DATABASE_URL as the API.

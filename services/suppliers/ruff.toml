@@ -1,0 +1,5 @@
+target-version = "py313"
+line-length = 100
+
+[lint]
+extend-select = ["ARG", "B", "E", "F", "I", "N", "PT", "RUF", "SIM", "UP", "W"]

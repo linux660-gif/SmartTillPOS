@@ -1,0 +1,1 @@
+"""Smart Till suppliers service."""
